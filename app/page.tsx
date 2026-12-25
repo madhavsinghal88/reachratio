@@ -26,7 +26,7 @@ export default function Home(){
  async function submit(e:React.FormEvent<HTMLFormElement>){
  e.preventDefault();const form=e.currentTarget;setStatus('Sending…')
  try{const response=await fetch('/api/enquire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),reference,services:selected.map(i=>services[i][0])})})
- if(!response.ok||!(await response.json()).ok)throw Error()
+ if(!response.ok||!((await response.json()) as {ok?:boolean}).ok)throw Error()
  form.reset();setSelected([]);setReference('');setStatus('Your enquiry is in. We’ll reply by email.')}
  catch{setStatus('Couldn’t send your enquiry. Check the fields and try again.')}
  }
